@@ -1,24 +1,24 @@
 # SelfRisingRobot
 
-2軸サーボの起き上がりロボット "poco" です。
+A 2-axis servo self-rising robot named "poco".
 
-MuJoCo上で強化学習した起き上がり動作を、M5Atom搭載の実機ロボットで動かします。
+The getup motion learned via reinforcement learning in MuJoCo is executed on a physical robot equipped with an M5Atom.
 
-詳細記事:
+Detailed article (Japanese):
 
 https://homemadegarbage.com/rl13
 
 ## Contents
 
-- `3Dmodel/` - 実機ロボット用の3Dプリントモデル
-- `RL/` - MuJoCoモデル、強化学習環境、学習済みPPOモデル
-- `Arduino/` - M5Atom用スケッチとエクスポート済みポリシーネットワーク
+- `3Dmodel/` - 3D-printable models for the physical robot
+- `RL/` - MuJoCo model, reinforcement learning environment, and trained PPO model
+- `Arduino/` - M5Atom sketch and exported policy network
 
-各フォルダ内の詳しい使い方は、それぞれのREADMEを参照してください。
+Please refer to the README in each folder for detailed usage instructions.
 
 ## 3D Model
 
-`3Dmodel/` には実機製作用のSTLファイルを置いています。
+`3Dmodel/` contains the STL files for building the physical robot.
 
 - `footP.stl`
 - `arm1P.stl`
@@ -27,22 +27,22 @@ https://homemadegarbage.com/rl13
 
 ## Reinforcement Learning
 
-`RL/` にはシミュレーションと学習済みモデルを置いています。
+`RL/` contains the simulation and trained model.
 
-主な内容:
+Main contents:
 
-- MuJoCoモデル
-- Gymnasium環境
-- Stable-Baselines3 PPOの学習済みモデル
-- 再生・評価スクリプト
+- MuJoCo model
+- Gymnasium environment
+- Trained Stable-Baselines3 PPO model
+- Playback and evaluation scripts
 
 ## Arduino
 
-`Arduino/` には実機制御用のM5Atomスケッチを置いています。
+`Arduino/` contains the M5Atom sketch for controlling the physical robot.
 
-主な内容:
+Main contents:
 
 - `robo03.ino`
 - `policy_network.h`
 
-`policy_network.h` は学習済みポリシーをCヘッダ化したもので、M5Atom上で起き上がり動作を実行するために使います。
+`policy_network.h` is the trained policy converted into a C header file, used to execute the getup motion on the M5Atom.

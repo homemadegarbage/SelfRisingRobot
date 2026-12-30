@@ -1,24 +1,24 @@
 # robo1 getup PPO
 
-MuJoCo上の2自由度ロボット `robo1` が倒れた姿勢から起き上がるための学習済みPPOモデルです。
+A trained PPO model for enabling the 2-DOF robot `robo1` in MuJoCo to get up from a fallen pose.
 
 ## Files
 
-このリポジトリを動かすために必要なファイルは以下です。
+The following files are required to run this repository:
 
-- `robo1_getup_ppo.zip` - Stable-Baselines3 PPOの学習済みモデル
-- `robo1_env.py` - Gymnasium/MuJoCo環境
-- `robo1.xml` - MuJoCoモデル定義
-- `assets/` - `robo1.xml`が参照するSTLメッシュ
-- `play_robo1_policy.py` - 学習済みモデルの再生
-- `eval_robo1_policy.py` - 各倒立姿勢からの評価
-- `search_all_getup.py` - 各倒れ姿勢ごとの起き上がり軌道候補を探索し、`getup_reference.py` に反映するための `BEST_SEQ` を出力
-- `getup_reference.py` - 教師データ生成に使う、各倒れ姿勢ごとのサーボ目標角waypoint列
-- `scripted_getup.py` - `getup_reference.py` に定義した起き上がり軌道をMuJoCo viewerで再生確認
-- `pretrain_robo1_from_scripted.py` - `getup_reference.py` の軌道から観測と教師actionのペアを生成し、PPO方策を事前学習
-- `train_robo1.py` - PPOによる追加学習
-- `export_policy_header.py` - 学習済みモデルからArduino用Cヘッダを生成
-- `requirements.txt` - Python依存パッケージ
+- `robo1_getup_ppo.zip` - Trained Stable-Baselines3 PPO model
+- `robo1_env.py` - Gymnasium/MuJoCo environment
+- `robo1.xml` - MuJoCo model definition
+- `assets/` - STL meshes referenced by `robo1.xml`
+- `play_robo1_policy.py` - Play back the trained model
+- `eval_robo1_policy.py` - Evaluate from each fallen pose
+- `search_all_getup.py` - Search for candidate getup trajectories for each fallen pose and output `BEST_SEQ` to apply to `getup_reference.py`
+- `getup_reference.py` - Target servo angle waypoint sequences for each fallen pose, used to generate teacher data
+- `scripted_getup.py` - Play back and inspect the getup trajectories defined in `getup_reference.py` in the MuJoCo viewer
+- `pretrain_robo1_from_scripted.py` - Generate observation and teacher-action pairs from `getup_reference.py` trajectories and pretrain the PPO policy
+- `train_robo1.py` - Additional training with PPO
+- `export_policy_header.py` - Generate a C header for Arduino from the trained model
+- `requirements.txt` - Python package dependencies
 
 ## Setup
 
@@ -34,7 +34,7 @@ pip install -r requirements.txt
 python play_robo1_policy.py
 ```
 
-特定の初期姿勢から再生する場合:
+To play back from a specific initial pose:
 
 ```powershell
 python play_robo1_policy.py --pose roll_pos
@@ -51,32 +51,32 @@ python eval_robo1_policy.py
 
 ## Training
 
-`getup_reference.py` に定義した起き上がり教師データから初期方策を事前学習します。
+Pretrain the initial policy from the getup teacher data defined in `getup_reference.py`.
 
-起き上がり軌道を再探索する場合は、以下を実行します。
+To re-search for getup trajectories, run the following:
 
 ```powershell
 python search_all_getup.py
 ```
-出力された `BEST_SEQ` または `REFERENCE_CANDIDATES` の配列を
-`getup_reference.py` の `getup_sequence_for_pose()` に反映します。
+Apply the outputted `BEST_SEQ` or `REFERENCE_CANDIDATES` array to
+`getup_sequence_for_pose()` in `getup_reference.py`.
 
 
-教師データから初期方策を事前学習
+Pretrain the initial policy from the teacher data:
 
 ```powershell
 python pretrain_robo1_from_scripted.py
 ```
 
-これにより `robo1_getup_ppo.zip` が生成されます。
+This generates `robo1_getup_ppo.zip`.
 
-続けてPPOで追加学習します。
+Next, continue training with PPO:
 
 ```powershell
 python train_robo1.py --model-in robo1_getup_ppo.zip --timesteps 200000 --n-envs 6 --model-out robo1_getup_ppo
 ```
 
-ゼロからPPO学習する場合は `--model-in` を省略します。
+To train with PPO from scratch, omit `--model-in`:
 
 ```powershell
 python train_robo1.py --timesteps 200000 --n-envs 6 --model-out robo1_getup_ppo
@@ -84,16 +84,16 @@ python train_robo1.py --timesteps 200000 --n-envs 6 --model-out robo1_getup_ppo
 
 ## Export for Arduino
 
-学習済みモデルから `policy_network.h` を生成します。
+Generate `policy_network.h` from the trained model:
 
 ```powershell
 python export_policy_header.py robo1_getup_ppo.zip -o policy_network.h
 ```
 
-生成した `policy_network.h` をArduinoスケッチ側に配置して使用します。
+Place the generated `policy_network.h` in the Arduino sketch folder to use it.
 
 ## Notes
 
-- `robo1_getup_ppo.zip`は`robo1.xml`と`robo1_env.py`の環境定義に依存しています。
-- `assets/`内のSTLファイルがないとMuJoCoモデルを読み込めません。
-- 実行はリポジトリ直下で行ってください。
+- `robo1_getup_ppo.zip` depends on the environment definitions in `robo1.xml` and `robo1_env.py`.
+- The MuJoCo model cannot be loaded without the STL files in `assets/`.
+- Run commands from the repository root.

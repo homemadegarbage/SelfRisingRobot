@@ -1,46 +1,46 @@
 # robo03
 
-M5Atomで2自由度ロボットを制御し、学習済みポリシーで起き上がり動作を行うArduinoスケッチです。
+An Arduino sketch that controls a 2-DOF robot with an M5Atom and performs getup motions using a trained policy.
 
 ## Files
 
-- `robo03/robo03.ino` - M5Atom用の制御スケッチ
-- `robo03/policy_network.h` - 学習済みポリシーをCヘッダ化したもの
+- `robo03/robo03.ino` - Control sketch for M5Atom
+- `robo03/policy_network.h` - Trained policy converted to a C header file
 
-`policy_network.h` は `robo03.ino` から読み込まれるため、必ず同じ `robo03` フォルダ内に置いてください。
+Because `policy_network.h` is included by `robo03.ino`, be sure to keep it in the same `robo03` folder.
 
 ## Required Libraries
 
-Arduino IDEのライブラリマネージャなどで以下を入れてください。
+Install the following via the Arduino IDE Library Manager or similar:
 
 - M5Atom
 - Kalman
 - ESP32Servo
 
-ESP32ボード環境も必要です。
+The ESP32 board support package is also required.
 
 ## Upload
 
-Arduino IDEで `robo03/robo03.ino` を開き、M5Atom向けにビルドして書き込んでください。
+Open `robo03/robo03.ino` in the Arduino IDE, build for M5Atom, and upload it.
 
 ## Wi-Fi Control
 
-起動するとM5AtomがWi-Fiアクセスポイントを作成します。
+On startup, the M5Atom creates a Wi-Fi access point.
 
 - SSID: `robo1`
 - Password: `password`
 - URL: `http://192.168.42.1`
 
-ブラウザからアクセスすると、サーボの手動調整、起き上がり開始/停止、自動起き上がりのON/OFFを操作できます。
+By accessing it from a browser, you can manually adjust the servos, start/stop the getup motion, and toggle auto-getup ON/OFF.
 
 ## Button
 
-M5Atom本体ボタンでも起き上がり動作を開始できます。
+You can also start the getup motion using the button on the M5Atom itself.
 
-起き上がり中にボタンを押すと、起き上がり動作を停止して手動モードに戻ります。
+Pressing the button while getting up stops the getup motion and returns to manual mode.
 
 ## Notes
 
-- サーボ1はGPIO 26、サーボ2はGPIO 32に接続する想定です。
-- サーボのオフセットとパルス幅はWeb画面から調整でき、Preferencesに保存されます。
-- `policy_network.h` は生成済みのポリシーネットワークです。別の学習結果を使う場合は、このファイルを差し替えてください。
+- Servo 1 is expected to be connected to GPIO 26, and servo 2 to GPIO 32.
+- Servo offsets and pulse widths can be adjusted from the web UI and are saved to Preferences.
+- `policy_network.h` is a generated policy network. Replace this file if you want to use a different training result.

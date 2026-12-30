@@ -194,9 +194,9 @@ void get_gyro(){
 }
 
 
-//ブラウザ表示
+// Browser UI
 void handleRoot() {
-  String temp ="<!DOCTYPE html> \n<html lang=\"ja\">";
+  String temp ="<!DOCTYPE html> \n<html lang=\"en\">";
   temp +="<head>";
   temp +="<meta charset=\"utf-8\">";
   temp +="<title>XL330-pend</title>";
@@ -476,7 +476,7 @@ void setup(){
 
   M5.IMU.Init();
 
-  //フルスケールレンジ
+  // Full-scale range
   M5.IMU.SetAccelFsr(M5.IMU.AFS_2G);
   M5.IMU.SetGyroFsr(M5.IMU.GFS_250DPS);
 
@@ -497,7 +497,7 @@ void setup(){
 }
 
 // =================================
-// LOOP (制御)
+// LOOP (Control)
 // =================================
 void loop(){
   M5.update();
